@@ -1,0 +1,108 @@
+<div class="screen">
+  <header class="page-header">
+    <a class="back-btn" routerLink="/" aria-label="Назад"
+      ><app-icon name="back" [stroke]="2.6"
+    /></a>
+    <h1>Превод</h1>
+  </header>
+
+  <div class="langs">
+    <span>{{ fromLang().name }}</span>
+    <button class="round-btn swap" type="button" aria-label="Размени езиците" (click)="swap()">
+      <app-icon name="swap" [stroke]="2.6" />
+    </button>
+    <span>{{ toLang().name }}</span>
+  </div>
+
+  <form class="source" (submit)="translate($event)">
+    <label for="src" class="label">{{ fromLang().prompt }}</label>
+    <div class="input-row">
+      <input
+        id="src"
+        autocomplete="off"
+        autocapitalize="off"
+        enterkeyhint="go"
+        [placeholder]="fromLang().example"
+        [value]="text()"
+        (input)="onInput($event)"
+      />
+      <button
+        class="round-btn go"
+        type="submit"
+        aria-label="Преведи"
+        [disabled]="!text().trim() || busy()"
+      >
+        <app-icon name="send" color="#fff" [stroke]="2.8" />
+      </button>
+    </div>
+    @if (canListen) {
+      <div class="mic-row">
+        <button
+          class="round-btn mic"
+          type="button"
+          aria-label="Говори"
+          (click)="listen()"
+          [class.on]="listening()"
+        >
+          <app-icon name="mic" [size]="26" color="#fff" />
+        </button>
+        <span>{{ listening() ? 'Слушам...' : 'Натисни и кажи думата' }}</span>
+      </div>
+    }
+  </form>
+
+  <div class="arrow">
+    <span><app-icon name="down" [size]="26" color="var(--blue)" [stroke]="3" /></span>
+  </div>
+
+  <section class="result" aria-live="polite">
+    <div class="pic" aria-hidden="true">{{ known()?.pic ?? '💬' }}</div>
+    <div class="result-text">
+      <p class="label">{{ toLang().resultLabel }}</p>
+      @if (busy()) {
+        <p class="translation">...</p>
+      } @else if (result(); as r) {
+        <p class="translation">{{ r.translation }}</p>
+        @if (to() === 'en' && known(); as w) {
+          <p class="say">[ {{ w.say }} ]</p>
+        }
+      } @else {
+        <p class="hint">Напиши дума и натисни стрелката</p>
+      }
+    </div>
+    <button
+      class="round-btn hear"
+      type="button"
+      [attr.aria-label]="'Чуй ' + toLang().resultLabel.toLowerCase()"
+      [disabled]="!result()"
+      (click)="speakResult()"
+    >
+      <app-icon name="sound" [size]="26" color="var(--blue)" />
+    </button>
+  </section>
+
+  @if (error()) {
+    <p class="error-text msg" role="alert">{{ error() }}</p>
+  }
+
+  <button class="add" type="button" [disabled]="!result() || saved()" (click)="save()">
+    <app-icon [name]="saved() ? 'check' : 'plus'" [size]="22" [stroke]="2.6" />
+    {{ saved() ? 'Добавена в моите думи' : 'Добави в моите думи' }}
+  </button>
+
+  @if (recent().length) {
+    <section class="recent">
+      <p class="recent-title">Скоро превеждани</p>
+      <div class="chips">
+        @for (r of recent(); track r.bg + r.en) {
+          <button class="chip" type="button" (click)="pickRecent(r)">
+            {{ r.bg }} · {{ r.en }}
+          </button>
+        }
+      </div>
+    </section>
+  }
+
+  <div class="spacer"></div>
+  <app-bottom-nav />
+</div>

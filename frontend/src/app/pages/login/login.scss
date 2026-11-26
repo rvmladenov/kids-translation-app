@@ -1,0 +1,75 @@
+.screen {
+  padding: 0 24px 32px;
+  gap: 20px;
+}
+
+.hero {
+  padding-top: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+
+  h1 {
+    font-size: 36px;
+    font-weight: 900;
+  }
+
+  p {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+}
+
+.card {
+  background: var(--white);
+  border-radius: 28px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  h2 {
+    font-size: 24px;
+    font-weight: 900;
+  }
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--ink-soft);
+}
+
+input {
+  height: 54px;
+  border-radius: 16px;
+  border: 2px solid var(--blue-soft);
+  background: var(--bg);
+  padding: 0 14px;
+  font-size: 19px;
+  font-weight: 800;
+  outline: none;
+
+  &:focus {
+    border-color: var(--blue);
+  }
+}
+
+.primary {
+  margin-top: 4px;
+  background: var(--blue);
+  color: var(--white);
+}
+
+.switch {
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--blue);
+  min-height: var(--tap);
+}

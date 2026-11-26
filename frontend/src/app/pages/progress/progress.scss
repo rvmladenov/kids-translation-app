@@ -1,0 +1,172 @@
+.top {
+  padding: 28px 24px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 900;
+  }
+}
+
+.logout {
+  width: var(--tap);
+  height: var(--tap);
+  background: var(--white);
+}
+
+.msg {
+  margin: 8px 24px 0;
+}
+
+.stats {
+  margin: 10px 24px 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+
+  > div {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 14px 8px;
+    text-align: center;
+  }
+}
+
+.num {
+  font-size: 28px;
+  font-weight: 900;
+
+  &.blue {
+    color: var(--blue);
+  }
+  &.orange {
+    color: var(--orange-dark);
+  }
+  &.green {
+    color: var(--green-dark);
+  }
+}
+
+.cap {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.card {
+  margin: 18px 24px 0;
+  background: var(--white);
+  border-radius: 24px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-soft);
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+.day {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  border: 3px dashed #b8c3de;
+
+  &.on {
+    border: none;
+    background: var(--yellow);
+  }
+}
+
+.stickers-wrap {
+  margin: 18px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stickers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sticker {
+  aspect-ratio: 1;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+
+  &.locked {
+    background: var(--white);
+    border: 3px dashed #c9d3ea;
+  }
+}
+
+.topic {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topic-name {
+  width: 92px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.bar {
+  flex: 1;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: #e3eaf7;
+  overflow: hidden;
+
+  div {
+    height: 100%;
+  }
+}
+
+.topic-count {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .chip {
+    border: none;
+    background: var(--bg);
+  }
+}
+
+app-bottom-nav {
+  margin-top: 20px;
+}

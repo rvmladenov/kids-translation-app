@@ -1,0 +1,72 @@
+<div class="screen">
+  <header class="page-header">
+    <a class="back-btn" routerLink="/" aria-label="Назад"
+      ><app-icon name="back" [stroke]="2.6"
+    /></a>
+    <h1 class="title">Познай картинката</h1>
+    <div class="hearts" role="img" [attr.aria-label]="lives() + ' живота'">
+      @for (full of hearts(); track $index) {
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"
+            [attr.fill]="full ? '#E5484D' : '#D9CFF2'"
+          />
+        </svg>
+      }
+    </div>
+  </header>
+
+  @if (!finished() && round(); as r) {
+    <section class="word">
+      <div class="word-text">
+        <p class="ask">Коя картинка е...</p>
+        <p class="target">{{ r.target.en }}</p>
+      </div>
+      <button class="round-btn listen" type="button" aria-label="Чуй думата" (click)="speak()">
+        <app-icon name="sound" [size]="30" color="var(--purple)" />
+      </button>
+    </section>
+
+    <div class="options">
+      @for (o of r.options; track o.en) {
+        <button
+          type="button"
+          [class]="optionState(o)"
+          [attr.aria-label]="o.bg"
+          [disabled]="!!picked() && !optionState(o)"
+          (click)="pick(o)"
+        >
+          <span aria-hidden="true">{{ o.pic }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="spacer"></div>
+    @if (picked()) {
+      <section class="feedback" [class.ok]="isRight()" aria-live="polite">
+        <p class="fb-title">{{ isRight() ? 'Точно така!' : 'Почти!' }}</p>
+        <p class="fb-text">
+          {{ r.target.en }} = {{ r.target.bg }}{{ isRight() ? '' : '. Опитай следващата!' }}
+        </p>
+        <button type="button" (click)="next()">Напред</button>
+      </section>
+    }
+  } @else {
+    <section class="done" aria-live="polite">
+      <span class="big" aria-hidden="true">{{ lives() > 0 ? '🏆' : '💪' }}</span>
+      <h2>{{ correctCount() }} от {{ results().length }} верни!</h2>
+      @if (saved() === 'saving') {
+        <p>Записвам...</p>
+      } @else if (saved() === 'done') {
+        <p>+{{ correctCount() * 10 }} звезди</p>
+      } @else if (saved() === 'failed') {
+        <p>Няма връзка — резултатът не е записан.</p>
+      }
+    </section>
+    <div class="spacer"></div>
+    <div class="end-actions">
+      <a routerLink="/" class="home">Към началото</a>
+      <button type="button" class="again" (click)="restart()">Играй пак</button>
+    </div>
+  }
+</div>

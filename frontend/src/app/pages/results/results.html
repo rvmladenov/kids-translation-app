@@ -1,0 +1,72 @@
+@if (exam(); as e) {
+  <div class="screen">
+    <section class="hero">
+      <div class="stars" role="img" [attr.aria-label]="starCount() + ' от 3 звезди'">
+        @for (i of [0, 1, 2]; track i) {
+          <svg
+            [attr.width]="i === 1 ? 88 : 64"
+            [attr.height]="i === 1 ? 88 : 64"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"
+              [attr.fill]="i < starCount() ? '#FFC83D' : 'rgba(255,255,255,0.35)'"
+            />
+          </svg>
+        }
+      </div>
+      <h1>{{ title() }}</h1>
+      <p class="count">{{ right().length }} от {{ total() }} думи са верни</p>
+      <div class="badges">
+        <span>+{{ right().length * 10 }} звезди</span>
+        @if (e.progress && e.progress.streak > 0) {
+          <span>Серия {{ e.progress.streak }} {{ e.progress.streak === 1 ? 'ден' : 'дни' }}</span>
+        }
+      </div>
+      @if (!e.progress) {
+        <p class="offline">Няма връзка — резултатът не е записан.</p>
+      }
+    </section>
+
+    <section class="sheet">
+      @if (wrong().length) {
+        <h2>{{ wrong().length === 1 ? 'Да поправим грешката' : 'Да поправим грешките' }}</h2>
+        @for (w of wrong(); track w.en) {
+          <div class="mistake">
+            <p class="mistake-bg">{{ w.bg }}</p>
+            <div class="mistake-row">
+              <span class="typed">{{ w.answer || '—' }}</span>
+              <app-icon name="arrow" [size]="20" color="var(--ink-soft)" [stroke]="3" />
+              <span class="fixed">{{ w.en }}</span>
+              <span class="spacer"></span>
+              <button
+                class="round-btn listen"
+                type="button"
+                [attr.aria-label]="'Чуй ' + w.en"
+                (click)="speak(w.en)"
+              >
+                <app-icon name="sound" color="var(--blue)" />
+              </button>
+            </div>
+          </div>
+        }
+      } @else {
+        <h2>Без нито една грешка!</h2>
+      }
+
+      @if (right().length) {
+        <h2 class="learned-title">Научени думи</h2>
+        <div class="learned">
+          @for (w of right(); track w.en) {
+            <button type="button" (click)="speak(w.en)">{{ w.en }}</button>
+          }
+        </div>
+      }
+
+      <div class="spacer"></div>
+      <a class="big-btn again" routerLink="/exam" [queryParams]="{ topic: e.topicId }">Нов изпит</a>
+      <a class="big-btn home" routerLink="/">Към началото</a>
+    </section>
+  </div>
+}

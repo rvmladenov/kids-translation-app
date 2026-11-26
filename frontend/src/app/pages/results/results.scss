@@ -1,0 +1,136 @@
+.screen {
+  background: var(--blue);
+}
+
+.hero {
+  padding: 56px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--white);
+  text-align: center;
+
+  h1 {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+}
+
+.stars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.count {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.badges {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+
+  span {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-pill);
+    padding: 10px 16px;
+    font-size: 16px;
+    font-weight: 900;
+  }
+}
+
+.offline {
+  font-size: 15px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.sheet {
+  flex: 1;
+  background: var(--bg);
+  border-radius: 32px 32px 0 0;
+  padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 900;
+  }
+}
+
+.mistake {
+  background: var(--white);
+  border-radius: 22px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 2px solid #fad4d5;
+}
+
+.mistake-bg {
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.mistake-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.typed {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--red-dark);
+  text-decoration: line-through;
+}
+
+.fixed {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--green-dark);
+}
+
+.listen {
+  width: var(--tap);
+  height: var(--tap);
+  background: var(--blue-soft);
+}
+
+.learned-title {
+  margin-top: 8px;
+}
+
+.learned {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  button {
+    border: none;
+    background: var(--green-pale);
+    color: var(--green-dark);
+    border-radius: var(--radius-pill);
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: 900;
+  }
+}
+
+.again {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.home {
+  height: 56px;
+  background: var(--white);
+  font-size: 18px;
+}

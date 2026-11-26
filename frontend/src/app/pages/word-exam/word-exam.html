@@ -1,0 +1,222 @@
+<div class="screen">
+  <header class="page-header">
+    <a class="back-btn" routerLink="/" aria-label="Назад"
+      ><app-icon name="back" [stroke]="2.6"
+    /></a>
+    <div class="title">
+      <h1>Изпит: {{ topic().name }}</h1>
+      <p class="sub">Пиши на английски</p>
+    </div>
+    <div
+      class="timer"
+      role="timer"
+      [class.warn]="remaining() !== null && remaining()! <= 30"
+      [attr.aria-label]="
+        'Време: ' + formatTime(elapsed()) + (limit() ? ' от ' + formatTime(limit()!) : '')
+      "
+    >
+      <app-icon name="clock" [size]="18" [stroke]="2.6" />
+      <span>
+        {{ formatTime(elapsed()) }}
+        @if (limit()) {
+          <small>/ {{ formatTime(limit()!) }}</small>
+        }
+      </span>
+    </div>
+  </header>
+
+  <div class="topics" role="group" aria-label="Тема">
+    @for (t of topics; track t.id) {
+      <button
+        type="button"
+        [class.active]="t.id === topicId()"
+        [attr.aria-pressed]="t.id === topicId()"
+        (click)="pickTopic(t.id)"
+      >
+        {{ t.name }}
+      </button>
+    }
+  </div>
+
+  <div class="progress">
+    <div class="track">
+      <div class="fill" [style.width.%]="(filled() / words().length) * 100"></div>
+    </div>
+    <span>{{ filled() }} / {{ words().length }}</span>
+  </div>
+
+  <div class="cols label" aria-hidden="true">
+    <span>Български</span>
+    <span>English</span>
+  </div>
+
+  <ul>
+    @for (w of words(); track topicId() + w.en; let i = $index) {
+      <li [class]="state(i)">
+        <span class="bg">{{ w.bg }}</span>
+        <app-icon name="arrow" [size]="20" color="var(--orange-dark)" [stroke]="3" />
+        <div class="field">
+          <input
+            [id]="'ans-' + i"
+            [attr.aria-label]="'Превод на ' + w.bg"
+            placeholder="..."
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="next"
+            [disabled]="status() === 'finished'"
+            [value]="answers()[i]"
+            (input)="setAnswer(i, $event)"
+          />
+          @if (state(i) === 'right') {
+            <app-icon
+              class="mark"
+              name="check"
+              [size]="22"
+              color="var(--green)"
+              [stroke]="3.2"
+              role="img"
+              aria-label="Вярно"
+            />
+          } @else if (state(i) === 'wrong') {
+            <app-icon
+              class="mark"
+              name="cross"
+              [size]="22"
+              color="var(--red)"
+              [stroke]="3.2"
+              role="img"
+              aria-label="Грешно"
+            />
+          }
+        </div>
+      </li>
+      @if (status() === 'finished' && state(i) === 'wrong') {
+        <li class="fix" aria-label="Правилен отговор">
+          <span
+            >{{ w.bg }} = <strong>{{ w.en }}</strong></span
+          >
+        </li>
+      }
+    }
+  </ul>
+
+  <div class="spacer"></div>
+  <footer>
+    @if (status() === 'running') {
+      @if (isChecked()) {
+        <p class="score" aria-live="polite">
+          {{ right() }} от {{ words().length }} верни!
+          {{ right() >= words().length - 1 ? 'Супер си!' : 'Продължавай!' }}
+        </p>
+      }
+      <div class="actions">
+        <button class="hint" type="button" aria-label="Подсказка" (click)="hint()">
+          <app-icon name="bulb" [size]="26" color="var(--orange-dark)" />
+        </button>
+        <button class="big-btn check" type="button" (click)="check()">Провери</button>
+        <button class="big-btn end" type="button" (click)="finish('submit')">Приключи</button>
+      </div>
+    } @else {
+      <div class="actions">
+        <button class="big-btn result" type="button" (click)="finishOpen.set(true)">
+          Резултат
+        </button>
+        <button class="big-btn check" type="button" (click)="restart()">Нов изпит</button>
+      </div>
+    }
+  </footer>
+</div>
+
+<!-- Leaving a started exam -->
+<app-dialog [open]="leaveOpen()" labelledBy="leave-title" (dismissed)="stay()">
+  <div class="dlg">
+    <span class="dlg-icon" aria-hidden="true">⏳</span>
+    <h2 id="leave-title">Изпитът още тече</h2>
+    <p>Ако излезеш сега, изпитът ще приключи и отговорите ти ще бъдат проверени.</p>
+    <div class="dlg-actions">
+      <button class="big-btn check" type="button" (click)="stay()">Остани</button>
+      <button class="big-btn ghost" type="button" (click)="leave()">Приключи и излез</button>
+    </div>
+  </div>
+</app-dialog>
+
+<!-- Finished: by button, time limit or leaving -->
+<app-dialog
+  [open]="finishOpen()"
+  labelledBy="finish-title"
+  [dismissible]="!leaving()"
+  (dismissed)="closeFinish()"
+>
+  @if (outcome(); as o) {
+    <div class="dlg">
+      <div class="stars" role="img" [attr.aria-label]="starCount() + ' от 3 звезди'">
+        @for (i of [0, 1, 2]; track i) {
+          <svg
+            [attr.width]="i === 1 ? 64 : 48"
+            [attr.height]="i === 1 ? 64 : 48"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"
+              [attr.fill]="i < starCount() ? '#FFC83D' : '#E3EAF7'"
+            />
+          </svg>
+        }
+      </div>
+      <h2 id="finish-title">{{ finishTitle() }}</h2>
+
+      <dl class="facts">
+        <div>
+          <dt>Резултат</dt>
+          <dd>{{ o.correct }} от {{ o.total }} верни</dd>
+        </div>
+        <div>
+          <dt>Точки</dt>
+          <dd>+{{ o.empty ? 0 : o.correct * 10 }} звезди</dd>
+        </div>
+        <div>
+          <dt>Време</dt>
+          <dd>
+            {{ formatTime(o.seconds) }}
+            @if (limit()) {
+              <small>от {{ formatTime(limit()!) }}</small>
+            }
+          </dd>
+        </div>
+      </dl>
+
+      @if (o.empty) {
+        <p class="note">Не беше написан нито един отговор, затова няма какво да запишем.</p>
+      } @else if (o.saved === null) {
+        <p class="note">Записвам резултата...</p>
+      } @else if (o.saved === false) {
+        <p class="note">Няма връзка — резултатът не е записан.</p>
+      }
+
+      <div class="dlg-actions">
+        @if (leaving()) {
+          <button
+            class="big-btn check"
+            type="button"
+            [disabled]="o.saved === null && !o.empty"
+            (click)="closeFinish()"
+          >
+            Продължи
+          </button>
+        } @else {
+          <button class="big-btn check" type="button" (click)="restart()">Нов изпит</button>
+          @if (!o.empty && o.saved !== null && o.correct < o.total) {
+            <button class="big-btn ghost" type="button" (click)="showMistakes()">
+              Виж грешките
+            </button>
+          }
+          <button class="link-btn" type="button" (click)="closeFinish()">
+            Прегледай отговорите
+          </button>
+        }
+      </div>
+    </div>
+  }
+</app-dialog>

@@ -1,0 +1,168 @@
+.top {
+  padding: 28px 24px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hello {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.greet {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+h1 {
+  font-size: 24px;
+  white-space: nowrap;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--star-bg);
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--star-ink);
+}
+
+.goal {
+  margin: 12px 24px 0;
+  background: var(--blue);
+  border-radius: 28px;
+  padding: 20px;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.goal-title {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.goal-count {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.track {
+  height: 14px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--yellow);
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+.streak {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tiles {
+  margin: 20px 24px 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tile {
+  border-radius: 24px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 140px;
+  transition: transform 0.1s;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+.tile-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile-title {
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.tile-sub {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.wotd {
+  margin: 20px 24px 20px;
+  background: var(--white);
+  border-radius: 24px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  .label {
+    color: var(--ink-soft);
+  }
+}
+
+.wotd-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--star-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wotd-text {
+  flex: 1;
+}
+
+.wotd-word {
+  font-size: 20px;
+  font-weight: 900;
+
+  span {
+    color: var(--blue);
+  }
+}
+
+.listen {
+  width: var(--tap);
+  height: var(--tap);
+  background: var(--blue-soft);
+}

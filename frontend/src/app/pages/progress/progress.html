@@ -1,0 +1,93 @@
+<div class="screen">
+  <header class="top">
+    <h1>Моите награди</h1>
+    <button class="round-btn logout" type="button" aria-label="Изход" (click)="logout()">
+      <app-icon name="logout" color="var(--ink-soft)" />
+    </button>
+  </header>
+
+  @if (error()) {
+    <p class="error-text msg" role="alert">Няма връзка със сървъра. Опитай пак по-късно.</p>
+  }
+
+  <div class="stats">
+    <div>
+      <p class="num blue">{{ progress()?.learnedWords?.length ?? 0 }}</p>
+      <p class="cap">научени думи</p>
+    </div>
+    <div>
+      <p class="num orange">{{ progress()?.streak ?? 0 }}</p>
+      <p class="cap">дни поред</p>
+    </div>
+    <div>
+      <p class="num green">{{ progress()?.stars ?? 0 }}</p>
+      <p class="cap">звезди</p>
+    </div>
+  </div>
+
+  <section class="card">
+    <p class="card-title">Тази седмица</p>
+    <div class="week">
+      @for (d of days; track d; let i = $index) {
+        <div>
+          <span
+            class="day"
+            [class.on]="progress()?.week?.[i]"
+            [attr.aria-label]="d + (progress()?.week?.[i] ? ': играно' : '')"
+          ></span>
+          {{ d }}
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="stickers-wrap">
+    <p class="card-title">Стикери</p>
+    <div class="stickers">
+      @for (s of stickers(); track s.label) {
+        <div
+          class="sticker"
+          [class.locked]="!s.unlocked"
+          [style.background]="s.unlocked ? s.bg : null"
+          role="img"
+          [attr.aria-label]="s.unlocked ? s.label : 'Заключен стикер: ' + s.label"
+        >
+          @if (s.unlocked) {
+            <span aria-hidden="true">{{ s.emoji }}</span>
+          } @else {
+            <app-icon name="lock" [size]="30" color="var(--muted)" />
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="card-title">Моите думи по теми</p>
+    @for (t of topicStats(); track t.name) {
+      <div class="topic">
+        <span class="topic-name">{{ t.name }}</span>
+        <div class="bar"><div [style.width.%]="t.pct" [style.background]="t.color"></div></div>
+        <span class="topic-count">{{ t.done }}/{{ t.total }}</span>
+      </div>
+    }
+  </section>
+
+  @if (isAdmin()) {
+    <app-admin-exam-settings />
+  }
+
+  @if (myWords().length) {
+    <section class="card">
+      <p class="card-title">Запазени думи</p>
+      <div class="chips">
+        @for (w of myWords(); track w._id) {
+          <button class="chip" type="button" (click)="speak(w.en)">{{ w.bg }} · {{ w.en }}</button>
+        }
+      </div>
+    </section>
+  }
+
+  <div class="spacer"></div>
+  <app-bottom-nav />
+</div>

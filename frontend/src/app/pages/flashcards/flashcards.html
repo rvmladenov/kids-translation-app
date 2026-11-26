@@ -1,0 +1,90 @@
+<div class="screen">
+  <header class="page-header">
+    <a class="back-btn" routerLink="/" aria-label="Назад"
+      ><app-icon name="back" [stroke]="2.6"
+    /></a>
+    <div>
+      <h1>Карти: {{ topic().name }}</h1>
+      @if (card()) {
+        <p class="sub">Карта {{ position() }} от {{ deck().length }}</p>
+      }
+    </div>
+  </header>
+
+  <div class="topics" role="group" aria-label="Тема">
+    @for (t of topics; track t.id) {
+      <button
+        type="button"
+        [class.active]="t.id === topic().id"
+        [attr.aria-pressed]="t.id === topic().id"
+        (click)="pickTopic(t.id)"
+      >
+        {{ t.name }}
+      </button>
+    }
+  </div>
+
+  <div class="dots" aria-hidden="true">
+    @for (w of deck(); track w.en) {
+      <span [class.on]="known().has(w.en)"></span>
+    }
+  </div>
+
+  @if (card(); as c) {
+    <div class="card-wrap">
+      <button
+        class="card"
+        type="button"
+        [class.back]="flipped()"
+        aria-label="Обърни картата"
+        (click)="flip()"
+      >
+        @if (!flipped()) {
+          <span class="pic" aria-hidden="true">{{ c.pic }}</span>
+          <span class="front-word">{{ c.bg }}</span>
+          <span class="tip">Докосни, за да видиш на английски</span>
+        } @else {
+          <span class="label">English</span>
+          <span class="back-word">{{ c.en }}</span>
+          <span class="say">[ {{ c.say }} ] · {{ c.bg }}</span>
+          @if (c.example) {
+            <span class="example">{{ c.example }}</span>
+          }
+        }
+      </button>
+      @if (flipped()) {
+        <button
+          class="round-btn listen"
+          type="button"
+          aria-label="Чуй думата"
+          (click)="speak($event, c.en)"
+        >
+          <app-icon name="sound" color="var(--green-dark)" />
+        </button>
+      }
+    </div>
+
+    <div class="spacer"></div>
+    <div class="actions">
+      <button class="again" type="button" (click)="again()">Още веднъж</button>
+      <button class="know" type="button" (click)="knowIt()">Знам я!</button>
+    </div>
+  } @else {
+    <section class="done" aria-live="polite">
+      <span class="pic" aria-hidden="true">🎉</span>
+      <h2>Готово! Научи {{ deck().length }} думи.</h2>
+      @if (saved() === 'saving') {
+        <p>Записвам...</p>
+      } @else if (saved() === 'done') {
+        <p>+{{ (deck().length - repeated().size) * 10 }} звезди</p>
+      } @else if (saved() === 'failed') {
+        <p>Няма връзка — резултатът не е записан.</p>
+      }
+    </section>
+    <div class="spacer"></div>
+    <div class="actions">
+      <a class="again" routerLink="/">Към началото</a>
+      <button class="know" type="button" (click)="restart()">Нови карти</button>
+    </div>
+  }
+</div>

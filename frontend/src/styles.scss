@@ -1,0 +1,185 @@
+// Design tokens from the "Kids Translator App" design (Claude Design).
+:root {
+  --ink: #1b2340;
+  --ink-soft: #4a5578;
+  --muted: #8a93ad;
+  --bg: #f2f7ff;
+  --white: #ffffff;
+
+  --blue: #2f6bff;
+  --blue-soft: #dce8ff;
+  --yellow: #ffc83d;
+  --yellow-dark: #e0a21a;
+  --star-bg: #fff1d6;
+  --star-ink: #8a4b00;
+
+  --orange: #ff8a00;
+  --orange-bg: #fff6ea;
+  --orange-soft: #ffe6c7;
+  --orange-track: #ffe0b8;
+  --orange-ink: #6b4a1f;
+  --orange-dark: #c26a00;
+
+  --green: #1a9e5c;
+  --green-dark: #157a48;
+  --green-bg: #eaf8f0;
+  --green-soft: #d6f5e3;
+  --green-pale: #e8f8ef;
+  --green-ink: #22553b;
+
+  --purple: #7a4ddb;
+  --purple-bg: #f3eeff;
+  --purple-soft: #eadfff;
+  --purple-ink: #4a2f86;
+
+  --red: #d93036;
+  --red-dark: #b4232a;
+  --red-pale: #fdecec;
+
+  --radius-pill: 999px;
+  --tap: 48px; // minimum touch target
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+}
+
+body {
+  font-family: 'Nunito', system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+// One phone-sized column; on tablets and desktop it stays centred.
+.screen {
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+  background: var(--bg);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.page-header {
+  padding: 28px 24px 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  h1 {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .sub {
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+.back-btn {
+  width: var(--tap);
+  height: var(--tap);
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--white);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.round-btn {
+  border: none;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.big-btn {
+  height: 60px;
+  border-radius: 20px;
+  border: none;
+  font-size: 20px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.chip {
+  background: var(--white);
+  border-radius: var(--radius-pill);
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.error-text {
+  color: var(--red-dark);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -1,0 +1,71 @@
+<div class="screen">
+  <header class="top">
+    <div class="hello">
+      <app-mascot />
+      <div>
+        <p class="greet">Здравей, {{ user()?.displayName }}!</p>
+        <h1>Да учим думи!</h1>
+      </div>
+    </div>
+    <div class="stars" aria-label="Звезди">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#FFB020" />
+      </svg>
+      {{ progress()?.stars ?? 0 }}
+    </div>
+  </header>
+
+  <section class="goal">
+    <div class="row">
+      <p class="goal-title">Днешна цел</p>
+      <p class="goal-count">
+        {{ progress()?.todayCorrect ?? 0 }} / {{ progress()?.dailyGoal ?? 10 }} думи
+      </p>
+    </div>
+    <div
+      class="track"
+      role="progressbar"
+      [attr.aria-valuenow]="goalPct()"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div class="fill" [style.width.%]="goalPct()"></div>
+    </div>
+    <p class="streak">
+      @if ((progress()?.streak ?? 0) > 0) {
+        Серия: {{ progress()?.streak }} {{ progress()?.streak === 1 ? 'ден' : 'дни поред' }} —
+        браво!
+      } @else {
+        Започни серия днес!
+      }
+    </p>
+  </section>
+
+  <nav class="tiles" aria-label="Игри">
+    @for (t of tiles; track t.link) {
+      <a class="tile" [routerLink]="t.link" [style.background]="t.bg">
+        <span class="tile-icon" [style.background]="t.iconBg">
+          <app-icon [name]="t.icon" [size]="28" color="#fff" />
+        </span>
+        <span class="tile-title">{{ t.title }}</span>
+        <span class="tile-sub" [style.color]="t.subColor">{{ t.sub }}</span>
+      </a>
+    }
+  </nav>
+
+  <section class="wotd">
+    <span class="wotd-icon"><app-icon name="sun" [size]="26" color="var(--orange-dark)" /></span>
+    <div class="wotd-text">
+      <p class="label">Дума на деня</p>
+      <p class="wotd-word">
+        {{ word.bg }} → <span>{{ word.en }}</span>
+      </p>
+    </div>
+    <button class="round-btn listen" type="button" aria-label="Чуй думата" (click)="speak()">
+      <app-icon name="sound" color="var(--blue)" />
+    </button>
+  </section>
+
+  <div class="spacer"></div>
+  <app-bottom-nav />
+</div>

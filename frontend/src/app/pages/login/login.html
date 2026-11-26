@@ -1,0 +1,60 @@
+<main class="screen">
+  <header class="hero">
+    <app-mascot [size]="88" />
+    <h1>Думичко</h1>
+    <p>Учим английски думи с игра!</p>
+  </header>
+
+  <form class="card" (submit)="submit($event)">
+    <h2>{{ mode() === 'login' ? 'Влез' : 'Нов профил' }}</h2>
+
+    <label>
+      <span class="label">Потребителско име</span>
+      <input
+        name="username"
+        autocomplete="username"
+        autocapitalize="off"
+        required
+        [value]="username()"
+        (input)="username.set(value($event))"
+      />
+    </label>
+
+    @if (mode() === 'register') {
+      <label>
+        <span class="label">Как да те наричаме?</span>
+        <input
+          name="displayName"
+          placeholder="напр. Мия"
+          required
+          [value]="displayName()"
+          (input)="displayName.set(value($event))"
+        />
+      </label>
+    }
+
+    <label>
+      <span class="label">Парола</span>
+      <input
+        name="password"
+        type="password"
+        required
+        [attr.autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+        [value]="password()"
+        (input)="password.set(value($event))"
+      />
+    </label>
+
+    @if (error()) {
+      <p class="error-text" role="alert">{{ error() }}</p>
+    }
+
+    <button class="big-btn primary" type="submit" [disabled]="busy()">
+      {{ busy() ? 'Момент...' : mode() === 'login' ? 'Влез' : 'Създай профил' }}
+    </button>
+  </form>
+
+  <button class="switch" type="button" (click)="switchMode()">
+    {{ mode() === 'login' ? 'Нямаш профил? Създай нов' : 'Вече имаш профил? Влез' }}
+  </button>
+</main>
